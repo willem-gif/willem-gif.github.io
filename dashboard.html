@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SITTA UT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* === Style langsung di HTML === */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #003366, #004d80);
+            margin: 0;
+            color: #fff;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        nav.menu {
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            backdrop-filter: blur(8px);
+        }
+
+        nav.menu ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav.menu ul li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        nav.menu ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav.menu ul li a:hover {
+            color: #ffcc00;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            min-width: 220px;
+            z-index: 1;
+            border-radius: 8px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 15px;
+            color: white;
+        }
+
+        .dropdown-content a:hover {
+            background: #ffcc00;
+            color: #000;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        #logoutBtn {
+            background: #ff4747;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        #logoutBtn:hover {
+            background: #ff1c1c;
+        }
+
+        /* Greeting Section */
+        #greeting {
+            text-align: center;
+            margin-top: 80px;
+            font-size: 2em;
+            letter-spacing: 1px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard card */
+        .dashboard-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            width: 250px;
+            text-align: center;
+            transition: 0.4s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .card i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            color: #ffcc00;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="menu">
+        <ul>
+            <li><a href="dashboard.html"><img src="img/ut.png" alt="" style="max-width: 50px; vertical-align: middle;"></a></li>
+            <li><a href="stock.html">Informasi Bahan Ajar</a></li>
+            <li><a href="tracking.html">Tracking Pengiriman</a></li>
+            <li class="dropdown">
+                <div>
+                    <a href="#" style="padding-right: 5px;">Laporan</a>
+                    <i class="fa fa-caret-down"></i>
+                </div>
+                <div class="dropdown-content">
+                    <a href="#">Monitoring Progress DO Bahan Ajar</a>
+                    <a href="#">Rekap Bahan Ajar</a>
+                </div>
+            </li>
+            <li><a href="#">Histori Transaksi</a></li>
+        </ul>
+        <a id="logoutBtn">Logout</a>
+    </nav>
+
+    <h1 id="greeting">Selamat datang di Dashboard SITTA-UT!</h1>
+
+    <!-- Tambahan Card Dashboard -->
+    <div class="dashboard-cards">
+        <div class="card">
+            <i class="fa fa-book"></i>
+            <h3>Informasi Bahan Ajar</h3>
+            <a href="stock.html">Lihat Detail</a>
+        </div>
+        <div class="card">
+            <i class="fa fa-truck"></i>
+            <h3>Tracking Pengiriman</h3>
+            <a href="tracking.html">Lacak Sekarang</a>
+        </div>
+        <div class="card">
+            <i class="fa fa-line-chart"></i>
+            <h3>Laporan</h3>
+            <a href="#">Lihat Laporan</a>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

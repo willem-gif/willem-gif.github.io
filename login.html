@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login SITTA-UT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <img src="img/ut.png" alt="Logo SITTA-UT" class="logo" />
+      <h2>Login ke <span>SITTA-UT</span></h2>
+      <form id="loginForm">
+        <div class="input-group">
+          <input type="email" id="email" required placeholder="Email" />
+        </div>
+        <div class="input-group">
+          <input type="password" id="password" required placeholder="Password" />
+        </div>
+        <a href="#" id="forgetLink" class="forget-link">Lupa Password?</a>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+      <div class="register-link">
+        <p>Belum punya akun? <a href="#" id="registerLink">Daftar Sekarang</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Stok Bahan Ajar - SITTA UT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: #003366;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    #logoutBtn {
+      background: #ff4d4d;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* CONTAINER */
+    .container {
+      background: #fff;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    /* TABEL */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    thead {
+      background: #003366;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f8f8f8;
+    }
+
+    /* FORM */
+    form {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    form input, form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    form button {
+      background: #003366;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #0055aa;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 0;
+      color: #777;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="dashboard.html"><img src="img/ut.png" alt="Logo UT" width="45"></a></li>
+      <li><a href="stock.html">Informasi Bahan Ajar</a></li>
+      <li><a href="tracking.html">Tracking Pengiriman</a></li>
+      <li><a href="#">Laporan</a></li>
+      <li><a href="#">Histori Transaksi</a></li>
+    </ul>
+    <button id="logoutBtn">Logout</button>
+  </nav>
+
+  <div class="container">
+    <h2>Informasi Stok Bahan Ajar</h2>
+    <table id="tablestock">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama Bahan Ajar</th>
+          <th>Stok</th>
+          <th>Lokasi</th>
+          <th>Cover</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+
+    <h2>Tambah Stok Baru</h2>
+    <form id="formTambah">
+      <input type="text" id="kode" placeholder="Kode" required>
+      <input type="text" id="nama" placeholder="Nama Bahan Ajar" required>
+      <input type="number" id="stok" placeholder="Jumlah" required>
+      <input type="text" id="lokasi" placeholder="Lokasi" required>
+      <input type="file" id="cover" required>
+      <button type="submit"><i class="fa fa-plus-circle"></i> Tambah Stok</button>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 Sistem Informasi Tracking & Transaksi Ajar - Universitas Terbuka
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

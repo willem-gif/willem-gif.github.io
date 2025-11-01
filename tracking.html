@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman - SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    body {
+      background-color: #f9f9f9;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #293038;
+    }
+
+    nav.menu {
+      background-color: #293038;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav.menu ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav.menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav.menu a:hover {
+      color: #e8b082;
+    }
+
+    #logoutBtn {
+      background-color: #e8b082;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: #293038;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    #logoutBtn:hover {
+      background-color: #f5c598;
+    }
+
+    .tracking-container {
+      background: #fff;
+      max-width: 500px;
+      margin: 6% auto;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .tracking-container h2 {
+      margin-bottom: 25px;
+      color: #293038;
+    }
+
+    .tracking-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .tracking-container input:focus {
+      border-color: #e8b082;
+      box-shadow: 0 0 6px rgba(232, 176, 130, 0.5);
+    }
+
+    .find-button {
+      background-color: #e8b082;
+      color: #293038;
+      font-weight: 700;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .find-button:hover {
+      background-color: #f5c598;
+      transform: scale(1.05);
+    }
+
+    .tracking-result {
+      max-width: 500px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 1s ease;
+      text-align: left;
+    }
+
+    .tracking-result h3 {
+      color: #293038;
+      margin-bottom: 10px;
+    }
+
+    .tracking-result .status {
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .status.terkirim {
+      background-color: #d1f7d1;
+      color: #1e7d1e;
+    }
+
+    .status.dalam-proses {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .status.tertunda {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="menu">
+    <ul style="align-items: center;">
+      <li><a href="dashboard.html"><img src="img/ut.png" alt="Logo UT" style="max-width: 50px;"></a></li>
+      <li><a href="stock.html">Informasi Bahan Ajar</a></li>
+      <li><a href="tracking.html" style="color: #e8b082;">Tracking Pengiriman</a></li>
+      <li class="dropdown">
+        <div>
+          <a href="#" style="padding-right: 0;">Laporan</a>
+          <i class="fa fa-caret-down" style="color: #fff;"></i>
+        </div>
+        <div class="dropdown-content">
+          <a href="#">Monitoring Progress DO Bahan Ajar</a>
+          <a href="#">Rekap Bahan Ajar</a>
+        </div>
+      </li>
+      <li><a href="#">Histori Transaksi</a></li>
+    </ul>
+    <a id="logoutBtn">Logout</a>
+  </nav>
+
+  <section class="tracking-container">
+    <h2><i class="fa fa-truck"></i> Tracking Pengiriman</h2>
+    <p style="font-size: 14px; color: #666; margin-bottom: 20px;">
+      Masukkan Nomor DO Anda untuk melihat status pengiriman bahan ajar.
+    </p>
+    <input type="text" id="inputDO" placeholder="Masukkan Nomor DO">
+    <button id="findBtn" class="find-button"><i class="fa fa-search"></i> Cari</button>
+  </section>
+
+  <div id="trackingResult" class="tracking-result"></div>
+
+  <footer style="text-align:center; font-size:12px; color:#777; margin-top:40px;">
+    &copy; 2025 Sistem Informasi Tracking Bahan Ajar (SITTA UT)
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
